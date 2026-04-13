@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Data Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <i data-lucide="bar-chart-3" class="logo-icon"></i>
+                <h1>Nexus Insights</h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i data-lucide="sun" id="theme-icon-light" style="display: none;"></i>
+                    <i data-lucide="moon" id="theme-icon-dark"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section id="upload-section" class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <i data-lucide="upload-cloud" class="upload-icon"></i>
+                        <h2>Upload your Data</h2>
+                        <p>Drag and drop your .csv or .xlsx file here, or click to browse</p>
+                        <input type="file" id="file-input"
+                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel">
+                        <button class="upload-btn">Browse Files</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dashboard-section" class="dashboard-section hidden">
+                <div class="dashboard-header">
+                    <h2>Dashboard Overview</h2>
+                    <div class="header-actions" style="display: flex; gap: 10px;">
+                        <button id="add-chart-btn" class="secondary-btn">
+                            <i data-lucide="plus-circle"></i> Add Chart
+                        </button>
+                        <button id="reset-btn" class="secondary-btn">
+                            <i data-lucide="rotate-ccw"></i> Upload New File
+                        </button>
+                    </div>
+                </div>
+
+                <div class="prompt-bar-container">
+                    <div class="prompt-input-wrapper">
+                        <i data-lucide="sparkles" class="prompt-icon"></i>
+                        <input type="text" id="chart-prompt-input"
+                            placeholder="E.g., Show me Sales vs Region as a pie chart...">
+                        <button id="prompt-submit-btn" class="prompt-btn">Generate</button>
+                    </div>
+                </div>
+
+                <div id="summary-cards" class="summary-cards">
+                    <!-- Summary cards injected here -->
+                </div>
+
+                <div id="charts-container" class="charts-container">
+                    <!-- Charts injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- PapaParse for CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- SheetJS for Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Chart.js for Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide for Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
